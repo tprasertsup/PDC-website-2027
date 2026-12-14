@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#004c4d">
+    <meta name="description" content="ศูนย์ทันตกรรม พีดีซี ดูแลคุณเสมือนคนในครอบครัว">
+    <title>PDC Dental Center | ศูนย์ทันตกรรม พีดีซี</title>
+
+    <link rel="icon" href="https://pdcdentalcenter.com/assets/img/favicon.ico">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body id="page-top">
+
+    <a class="skip" href="#main">ข้ามไปยังเนื้อหา</a>
+
+    <header class="header">
+        <div class="container navbar">
+            <a class="logo" href="#page-top">
+                <img src="https://pdcdentalcenter.com/assets/img/navbar-logo.png" alt="PDC Dental Center">
+            </a>
+
+            <button id="menu" class="button soft" aria-expanded="false" aria-controls="navigation">
+                <span data-icon="menu"></span> เมนู
+            </button>
+
+            <nav id="navigation" aria-label="เมนูหลัก">
+                <a href="#about">เกี่ยวกับเรา</a>
+                <a href="#services">บริการและค่ารักษา</a>
+                <a href="#team">ทีมทันตแพทย์</a>
+                <a href="#knowledge">ความรู้เรื่องฟัน</a>
+                <a href="#faq">คำถามที่พบบ่อย</a>
+                <a href="#contact" class="button primary">ติดต่อเรา</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main" tabindex="-1">
+
+        <!-- HERO -->
+        <section class="hero">
+            <div class="hero-content">
+                <div class="eyebrow">PDC DENTAL CENTER</div>
+
+                <h1>ดูแลคุณเสมือน<br>คนในครอบครัว</h1>
+
+                <p lang="en">We treat you like family.</p>
+
+                <a class="button primary hero-button" href="#contact">
+                    <span data-icon="phone"></span>
+                    ติดต่อเรา / Contact Us
+                </a>
+            </div>
+        </section>
+
+        <!-- QUICK INFORMATION -->
+        <div class="quick-info">
+            <div class="container quick-grid">
+
+                <div class="quick-item">
+                    <span class="icon-box" data-icon="clock"></span>
+                    <div>
+                        <small>เวลาทำการ / Opening hours</small>
+                        <strong>ทุกวัน 10.00–20.00 น.</strong>
+                    </div>
+                </div>
+
+                <a class="quick-item" href="tel:+6629527475">
+                    <span class="icon-box" data-icon="phone"></span>
+                    <div>
+                        <small>โทรศัพท์ / Phone</small>
+                        <strong>02 952 7475–6</strong>
+                    </div>
+                    <span class="quick-arrow">↗</span>
+                </a>
+
+                <a class="quick-item" href="#contact">
+                    <span class="icon-box" data-icon="pin"></span>
+                    <div>
+                        <small>ที่ตั้ง / Location</small>
+                        <strong>ตรงข้ามเดอะมอลล์ งามวงศ์วาน</strong>
+                    </div>
+                    <span class="quick-arrow">↗</span>
+                </a>
+
+            </div>
+        </div>
+
+        <div id="status" class="container loading" role="status">
+            กำลังโหลดข้อมูลคลินิก...
+        </div>
+
+        <!-- ABOUT -->
+        <section class="section" id="about">
+            <div class="container">
+                <div class="section-heading">
+                    <span class="eyebrow">ABOUT PDC</span>
+                    <h2>ใส่ใจทุกการดูแล</h2>
+                </div>
+                <div id="about-content" class="about-grid"></div>
+            </div>
+        </section>
+
+        <!-- SERVICES -->
+        <section class="section tinted" id="services">
+            <div class="container">
+
+                <div class="section-heading">
+                    <span class="eyebrow">SERVICES &amp; FEES</span>
+                    <h2>บริการและค่ารักษา</h2>
+                    <p>เลือกดูบริการทันตกรรมและอัตราค่ารักษาที่คุณสนใจ</p>
+                </div>
+
+                <div class="services-layout">
+                    <aside class="service-sidebar">
+                        <label for="category">เลือกหมวดหมู่บริการ</label>
+                        <select id="category">
+                            <option value="">ทุกหมวดหมู่ / All services</option>
+                        </select>
+                    </aside>
+
+                    <div class="service-content">
+                        <label for="price-search">ค้นหาบริการ</label>
+                        <div class="search-box">
+                            <span data-icon="search"></span>
+                            <input id="price-search" type="search" placeholder="เช่น จัดฟัน, อุดฟัน">
+                        </div>
+
+                        <p id="price-status" class="result-status" aria-live="polite"></p>
+
+                        <div id="prices"></div>
+
+                        <div id="price-note" class="note"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- DENTISTS -->
+        <section class="section" id="team">
+            <div class="container">
+
+                <div class="section-heading">
+                    <span class="eyebrow">OUR DENTAL TEAM</span>
+                    <h2>ทีมทันตแพทย์ของเรา</h2>
+                    <p>เลือกดูทันตแพทย์ตามสาขาที่คุณสนใจ</p>
+                </div>
+
+                <div class="filter-box">
+                    <label for="specialty">เลือกสาขาทันตกรรม</label>
+                    <select id="specialty">
+                        <option value="">ทุกสาขา / All specialties</option>
+                    </select>
+                    <p id="dentist-count" class="result-status" aria-live="polite"></p>
+                </div>
+
+                <div id="dentists" class="dentist-grid"></div>
+
+            </div>
+        </section>
+
+        <!-- DENTAL KNOWLEDGE -->
+        <section class="section tinted" id="knowledge">
+            <div class="container">
+
+                <div class="section-heading">
+                    <span class="eyebrow">DENTAL KNOWLEDGE</span>
+                    <h2>รู้จักและดูแลสุขภาพฟัน</h2>
+                    <p>ความรู้เกี่ยวกับทันตกรรมและวิธีดูแลรักษาฟัน</p>
+                </div>
+
+                <div class="album-toolbar">
+                    <button class="button secondary" id="prev">
+                        ← ก่อนหน้า
+                    </button>
+                    <button class="button secondary" id="next">
+                        ถัดไป →
+                    </button>
+                </div>
+
+                <p id="album-hint" class="album-hint">
+                    ปัดด้านข้างหรือกดปุ่มเพื่อเลือกบทความ
+                </p>
+
+                <div id="album" class="album"></div>
+
+                <button id="show-all" class="button secondary full-width" aria-expanded="false">
+                    <span data-icon="grid"></span>
+                    <span id="show-all-label">ดูหัวข้อทั้งหมด (10)</span>
+                </button>
+
+            </div>
+        </section>
+
+        <!-- FAQ -->
+        <section class="section faq-section" id="faq">
+            <div class="container faq-layout">
+
+                <div class="section-heading">
+                    <span class="eyebrow">FREQUENTLY ASKED QUESTIONS</span>
+                    <h2>คำถามที่พบบ่อย</h2>
+                    <p>เลือกคำถามที่คุณสนใจเพื่ออ่านคำตอบเพิ่มเติม</p>
+                </div>
+
+                <div>
+                    <div id="questions" class="faq-list"></div>
+
+                    <div class="faq-contact">
+                        <span class="icon-box" data-icon="message"></span>
+                        <h3>มีคำถามเพิ่มเติม?</h3>
+                        <p>ติดต่อสอบถามกับพีดีซีได้โดยตรง</p>
+                        <a href="#contact" class="button primary full-width">
+                            ติดต่อพีดีซี →
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- CONTACT -->
+        <section class="section contact-section" id="contact">
+            <div class="container">
+
+                <div class="section-heading">
+                    <span class="eyebrow">CONTACT US</span>
+                    <h2>เรายินดีดูแลคุณ</h2>
+                    <p>ปรึกษาปัญหาเรื่องฟันและนัดหมายกับทันตแพทย์เฉพาะทางฟรี</p>
+                    <p class="english" lang="en">
+                        Contact us for a free consultation and to make an appointment.
+                    </p>
+                </div>
+
+                <div class="contact-grid">
+
+                    <div class="contact-card">
+                        <h3>
+                            <span data-icon="phone"></span>
+                            โทรติดต่อคลินิก
+                        </h3>
+
+                        <div class="phone-grid">
+                            <a class="button secondary" href="tel:+6629527475">02 952 7475</a>
+                            <a class="button secondary" href="tel:+66816849616">081 684 9616</a>
+                        </div>
+                        <a class="button messenger full-width" href="line.me/ti/p/w8E-e3dTHo">
+                            <span data-icon="line"></span>
+                            ติดต่อผ่าน LINE
+                        </a>
+                        <a class="button full-width" href="https://m.me/pdcdentalcenter">
+                            <span data-icon="fb-messenger"></span>
+                            ติดต่อผ่าน Messenger
+                        </a>
+                        
+
+                        <div class="contact-divider"></div>
+
+                        <h3>
+                            <span data-icon="clock"></span>
+                            เวลาทำการ
+                        </h3>
+
+                        <p>ทุกวัน 10.00–20.00 น.<br>
+                            <span class="english">Daily, 10 am–8 pm</span>
+                        </p>
+
+                        <h3>
+                            <span data-icon="pin"></span>
+                            ที่อยู่ / Address
+                        </h3>
+
+                        <p>บริษัท โปรเฟสชั่นแนล เดนตัล เซ็นเตอร์ จำกัด<br>
+                            425 อาคารพาณิชย์ ตรงข้ามเดอะมอลล์<br>
+                            ถ.งามวงศ์วาน ต.บางเขน อ.เมือง จ.นนทบุรี 11000
+                        </p>
+
+                        <p class="english" lang="en">
+                            Professional Dental Center Company Limited<br>
+                            425 Ngamwongwan Road, Bangkaen,
+                            Muang District, Nonthaburi 11000
+                        </p>
+
+                        <p>โทรสาร / Fax: 02 952 7476</p>
+                    </div>
+
+                    <div class="map-card">
+                        <div id="map"></div>
+
+                        <a class="button secondary full-width"
+                            href="https://www.google.com/maps/search/?api=1&query=PDC+Dental+Center+Ngamwongwan">
+                            <span data-icon="pin"></span>
+                            ดูแผนที่และเส้นทาง
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="container footer-inner">
+            <span>© PDC Dental Center 2024</span>
+            <a href="#page-top">กลับด้านบน ↑</a>
+        </div>
+    </footer>
+
+    <!-- MOBILE CONTACT BAR -->
+    <div class="mobile-contact">
+        <a class="button primary" href="tel:+6629527475">
+            <span data-icon="phone"></span>
+            โทรคลินิก
+        </a>
+
+        <a class="button secondary" href="https://m.me/pdcdentalcenter">
+            <span data-icon="message"></span>
+            Messenger
+        </a>
+    </div>
+
+    <!-- FULL-SCREEN ARTICLE READER -->
+    <dialog id="reader" aria-labelledby="reader-title">
+        <div class="reader-header">
+            <span id="reader-title">ความรู้ทางทันตกรรม</span>
+            <button id="close-reader" class="button soft">
+                ปิดบทความ ✕
+            </button>
+        </div>
+        <div id="reader-body" class="reader-body"></div>
+    </dialog>
+
+    <!-- Optional local copy of original website content -->
+    <template id="source"></template>
+
+    <noscript>
+        กรุณาเปิด JavaScript เพื่อแสดงเนื้อหาของเว็บไซต์
+        <a href="https://pdcdentalcenter.com/">เว็บไซต์ต้นฉบับ</a>
+    </noscript>
+
+</body>
+
+</html>
