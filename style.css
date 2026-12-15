@@ -342,7 +342,7 @@ li {
     background-image:
         linear-gradient(rgba(255, 255, 255, .60),
             rgba(255, 255, 255, .80)),
-        url("https://pdcdentalcenter.com/assets/img/header-bg.jpg");
+        url("./assets/header-bg.jpg");
     background-position: center;
     background-size: cover;
 }

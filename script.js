@@ -1,10 +1,7 @@
 const $ = id => document.getElementById(id);
 
-const BASE = "https://pdcdentalcenter.com/";
-
-const SOURCE =
-    "https://raw.githubusercontent.com/tprasertsup/PDC-website/" +
-    "174c0e5581567977ebcf986c752ce7a148cd8f11/index.html";
+const BASE = new URL("./", document.baseURI);
+const SOURCE = new URL("content.html", BASE);
 
 const articles = new Map();
 const subsectionLinks = new Map();
@@ -1020,20 +1017,14 @@ function buildMap(source) {
 
 async function initialize() {
     try {
-        let source = $("source").content;
-
-        if (!source.querySelector("#accordionFAQ")) {
-            const response = await fetch(SOURCE);
-
-            if (!response.ok) {
-                throw new Error("Original content could not be loaded.");
-            }
-
-            const html = await response.text();
-
-            source = new DOMParser()
-                .parseFromString(html, "text/html");
+        const response = await fetch(SOURCE);
+        if (!response.ok) {
+            throw new Error(`content.html returned HTTP ${response.status}`);
         }
+
+        const template = document.createElement("template");
+        template.innerHTML = await response.text();
+        const source = template.content;
 
         const serviceCount = source.querySelectorAll(
             "#accordionServices > .card"
@@ -1080,10 +1071,10 @@ async function initialize() {
         const link = el(
             "a",
             "",
-            " หรือเปิดเว็บไซต์ต้นฉบับ"
+            " หรือโทร 081 684 9616"
         );
 
-        link.href = BASE;
+        link.href = "tel:+66816849616";
         link.style.textDecoration = "underline";
 
         $("status").append(link);
