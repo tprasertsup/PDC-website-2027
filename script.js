@@ -1040,7 +1040,7 @@ async function initialize() {
 
         if (
             serviceCount !== 8 ||
-            faqCount !== 12 ||
+            faqCount !== 13 ||
             articleCount !== 10
         ) {
             throw new Error("Unexpected source content structure.");
