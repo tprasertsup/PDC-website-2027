@@ -64,7 +64,8 @@ const priceEnglish = [
         "Fixed metal braces",
         "Retainer",
         "Damon braces",
-        "Invisalign clear aligners"
+        "Invisalign clear aligners",
+        "Crystal Smile clear aligners"
     ],
     [
         "Dental film",
