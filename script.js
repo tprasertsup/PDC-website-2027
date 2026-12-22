@@ -179,24 +179,14 @@ const dentistSchedules = new Map([
             }
         }
     ]],
-    ["ทพญ.ปณิชา วีระญาณนนท์|Panisha Verayannont", [
-        {
-            days: { th: "วันอังคาร", en: "Tuesday" },
-            time: { th: "15.00 – 18.30 น.", en: "15:00 – 18:30" },
-            weeks: {
-                th: "สัปดาห์ที่ 3 ของเดือน",
-                en: "Week 3 of the month"
-            }
-        },
-        {
-            days: { th: "วันพุธ", en: "Wednesday" },
-            time: { th: "15.00 – 18.30 น.", en: "15:00 – 18:30" },
-            weeks: {
-                th: "สัปดาห์ที่ 3 ของเดือน",
-                en: "Week 3 of the month"
-            }
+    ["ทพญ.ปณิชา วีระญาณนนท์|Panisha Verayannont", [{
+        days: { th: "วันอังคาร, วันพุธ", en: "Tuesday, Wednesday" },
+        time: { th: "15.00 – 18.30 น.", en: "15:00 – 18:30" },
+        weeks: {
+            th: "สัปดาห์ที่ 3 ของเดือน",
+            en: "Week 3 of the month"
         }
-    ]],
+    }]],
     ["ทพญ.ชวิศา ชินสมบูรณ์|Chawisa Chinsomboon", [{
         days: { th: "วันอาทิตย์", en: "Sunday" },
         time: { th: "10.00 – 18.00 น.", en: "10:00 – 18:00" }
