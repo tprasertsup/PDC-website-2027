@@ -131,16 +131,10 @@ const dentistSchedules = new Map([
         days: { th: "อังคาร, เสาร์", en: "Tuesday, Saturday" },
         time: { th: "10.00 – 18.30 น.", en: "10:00 – 18:30" }
     }]],
-    ["ทพ.ประพนธ์ นิพัทธสัจก์|Prapon Nipattasat", [
-        {
-            days: { th: "วันพฤหัสบดี", en: "Thursday" },
-            time: { th: "13.00 – 19.30 น.", en: "13:00 – 19:30" }
-        },
-        {
-            days: { th: "วันอาทิตย์", en: "Sunday" },
-            time: { th: "13.00 – 19.30 น.", en: "13:00 – 19:30" }
-        }
-    ]],
+    ["ทพ.ประพนธ์ นิพัทธสัจก์|Prapon Nipattasat", [{
+        days: { th: "วันพฤหัสบดี, วันอาทิตย์", en: "Thursday, Sunday" },
+        time: { th: "13.00 – 19.30 น.", en: "13:00 – 19:30" }
+    }]],
     ["ทพ.ไพโรจน์ ศรีอรุณ|Pairoj Sriaroon", [{
         days: { th: "วันศุกร์", en: "Friday" },
         time: { th: "13.00 – 19.30 น.", en: "13:00 – 19:30" },
