@@ -90,7 +90,118 @@ const specialtyLabels = [
  * Example shape: { days: { th, en }, time: { th, en }, weeks?: { th, en } }
  * @type {Map<string, Array<{days: {th: string, en: string}, time: {th: string, en: string}, weeks?: {th: string, en: string}}>>}
  */
-const dentistSchedules = new Map();
+const dentistSchedules = new Map([
+    ["ทพญ.พัณณกัลย์ รังษีวงศ์|Phannakan Rangsriwong", [{
+        days: { th: "วันศุกร์", en: "Friday" },
+        time: { th: "10.00 – 18.00 น.", en: "10:00 – 18:00" }
+    }]],
+    ["ทพญ.พิมพ์นิดา โภคินชัชนันท์|Pimnida Phokhinchatchanan", [{
+        days: { th: "วันพุธ", en: "Wednesday" },
+        time: { th: "10.00 – 18.30 น.", en: "10:00 – 18:30" }
+    }]],
+    ["ทพ. ศมน มโนสุนทร|Smon Manosoontorn", [{
+        days: { th: "วันอาทิตย์", en: "Sunday" },
+        time: { th: "10.00 – 18.00 น.", en: "10:00 – 18:00" }
+    }]],
+    ["ทพ.ศรัทธา จิระธรรมกิจกุล|Satta Jirathumkitkul", [{
+        days: { th: "จันทร์, พฤหัสบดี", en: "Monday, Thursday" },
+        time: { th: "10.00 – 19.30 น.", en: "10:00 – 19:30" }
+    }]],
+    ["ทพญ.สลิล ชำนาญเวช|Salil Chamnanvej", [{
+        days: { th: "วันเสาร์", en: "Saturday" },
+        time: { th: "10.00 – 19.30 น.", en: "10:00 – 19:30" }
+    }]],
+    ["ทพญ.อารีรัตน์ วงศ์วิทย์วิโชติ|Areerut Wongvitvichot", [{
+        days: { th: "วันอังคาร", en: "Tuesday" },
+        time: { th: "10.00 – 19.00 น.", en: "10:00 – 19:00" }
+    }]],
+    ["ทพญ.สุนิศา ชีรานนท์|Sunisa Cheeranont", [{
+        days: { th: "เสาร์, อาทิตย์", en: "Saturday, Sunday" },
+        time: { th: "10.00 – 19.30 น.", en: "10:00 – 19:30" }
+    }]],
+    ["ทพญ.ปราณี หงสกุล|Pranee Hongskul", [{
+        days: { th: "อังคาร, เสาร์", en: "Tuesday, Saturday" },
+        time: { th: "10.00 – 18.30 น.", en: "10:00 – 18:30" }
+    }]],
+    ["ทพ.ประพนธ์ นิพัทธสัจก์|Prapon Nipattasat", [
+        {
+            days: { th: "วันพฤหัสบดี", en: "Thursday" },
+            time: { th: "13.00 – 19.30 น.", en: "13:00 – 19:30" }
+        },
+        {
+            days: { th: "วันอาทิตย์", en: "Sunday" },
+            time: { th: "13.00 – 19.30 น.", en: "13:00 – 19:30" }
+        }
+    ]],
+    ["ทพ.ไพโรจน์ ศรีอรุณ|Pairoj Sriaroon", [{
+        days: { th: "วันศุกร์", en: "Friday" },
+        time: { th: "13.00 – 19.30 น.", en: "13:00 – 19:30" },
+        weeks: {
+            th: "สัปดาห์ที่ 1, 3 และ 5 ของเดือน",
+            en: "Weeks 1, 3, and 5 of the month"
+        }
+    }]],
+    ["ทพญ.ณัฎทินี อำพลพรรณ|Nattinee Amponpan", [{
+        days: { th: "วันเสาร์", en: "Saturday" },
+        time: { th: "10.00 – 12.00 น.", en: "10:00 – 12:00" },
+        weeks: {
+            th: "สัปดาห์ที่ 2 และ 4 ของเดือน",
+            en: "Weeks 2 and 4 of the month"
+        }
+    }]],
+    ["ทพญ.อนัญญา พรหมสุทธิ|Ananya Promsudthi", [{
+        days: { th: "จันทร์, อังคาร", en: "Monday, Tuesday" },
+        time: { th: "17.00 – 18.30 น.", en: "17:00 – 18:30" }
+    }]],
+    ["ทพ.เขมทัต สุขก้อน|Kemmatat Sookkorn", [
+        {
+            days: { th: "วันเสาร์", en: "Saturday" },
+            time: { th: "10.00 – 16.30 น.", en: "10:00 – 16:30" },
+            weeks: {
+                th: "สัปดาห์ที่ 1 และ 2 ของเดือน",
+                en: "Weeks 1 and 2 of the month"
+            }
+        },
+        {
+            days: { th: "วันอาทิตย์", en: "Sunday" },
+            time: { th: "10.00 – 14.00 น.", en: "10:00 – 14:00" },
+            weeks: {
+                th: "สัปดาห์ที่ 1 ของเดือน",
+                en: "Week 1 of the month"
+            }
+        }
+    ]],
+    ["ทพญ.ปณิชา วีระญาณนนท์|Panisha Verayannont", [
+        {
+            days: { th: "วันอังคาร", en: "Tuesday" },
+            time: { th: "15.00 – 18.30 น.", en: "15:00 – 18:30" },
+            weeks: {
+                th: "สัปดาห์ที่ 3 ของเดือน",
+                en: "Week 3 of the month"
+            }
+        },
+        {
+            days: { th: "วันพุธ", en: "Wednesday" },
+            time: { th: "15.00 – 18.30 น.", en: "15:00 – 18:30" },
+            weeks: {
+                th: "สัปดาห์ที่ 3 ของเดือน",
+                en: "Week 3 of the month"
+            }
+        }
+    ]],
+    ["ทพญ.ชวิศา ชินสมบูรณ์|Chawisa Chinsomboon", [{
+        days: { th: "วันอาทิตย์", en: "Sunday" },
+        time: { th: "10.00 – 18.00 น.", en: "10:00 – 18:00" }
+    }]],
+    ["ทพญ.ชนกวนัน เจษฎาไกรสร|Chanokwan Jetsadakraisorn", [{
+        days: { th: "วันพฤหัสบดี", en: "Thursday" },
+        time: { th: "17.00 – 19.30 น.", en: "17:00 – 19:30" },
+        weeks: {
+            th: "สัปดาห์ที่ 3 และ 4 ของเดือน",
+            en: "Weeks 3 and 4 of the month"
+        }
+    }]]
+]);
 
 const aboutItems = [
     {
@@ -567,11 +678,15 @@ function buildDentists(source) {
                 if (columns.length !== 2) return;
 
                 const thai = [
-                    ...columns[0].querySelectorAll("p")
+                    ...columns[0].querySelectorAll(
+                        "p:not(.dentist-schedule-source)"
+                    )
                 ].map(text).filter(Boolean);
 
                 const english = [
-                    ...columns[1].querySelectorAll("p")
+                    ...columns[1].querySelectorAll(
+                        "p:not(.dentist-schedule-source)"
+                    )
                 ].map(text).filter(Boolean);
 
                 const key = thai[0] + "|" + english[0];
