@@ -84,6 +84,14 @@ const specialtyLabels = [
     "ทันตกรรมจัดฟัน"
 ];
 
+/**
+ * Schedules are keyed by "Thai dentist name|English dentist name".
+ * Each entry has localized days and time, plus optional localized weeks.
+ * Example shape: { days: { th, en }, time: { th, en }, weeks?: { th, en } }
+ * @type {Map<string, Array<{days: {th: string, en: string}, time: {th: string, en: string}, weeks?: {th: string, en: string}}>>}
+ */
+const dentistSchedules = new Map();
+
 const aboutItems = [
     {
         id: "long-experience",
@@ -140,6 +148,10 @@ const icons = {
 
     graduation: '<path d="m2 10 10-5 10 5-10 5-10-5ZM6 12v5c4 3 8 3 12 0v-5M22 10v6"/>',
 
+    calendar: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/>',
+
+    info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',
+
     search: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/>',
 
     grid: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
@@ -169,6 +181,24 @@ function icon(name, className = "") {
         `<svg viewBox="0 0 24 24" aria-hidden="true">
       ${icons[name] || ""}
     </svg>`;
+
+    return node;
+}
+
+function inlineIcon(name, className) {
+    const node = document.createElementNS(
+        "http://www.w3.org/2000/svg",
+        "svg"
+    );
+
+    node.setAttribute("class", className);
+    node.setAttribute("viewBox", "0 0 24 24");
+    node.setAttribute("fill", "none");
+    node.setAttribute("stroke", "currentColor");
+    node.setAttribute("stroke-linecap", "round");
+    node.setAttribute("stroke-linejoin", "round");
+    node.setAttribute("aria-hidden", "true");
+    node.innerHTML = icons[name] || "";
 
     return node;
 }
@@ -510,6 +540,8 @@ $("category").addEventListener("change", () => {
 function buildDentists(source) {
     const profiles = new Map();
     const specialties = [];
+    const language =
+        document.documentElement.lang === "en" ? "en" : "th";
 
     source.querySelectorAll("#team .dentist-group")
         .forEach((group, index) => {
@@ -569,7 +601,7 @@ function buildDentists(source) {
         });
 
     profiles.forEach(profile => {
-        const card = el("article", "dentist");
+        const card = el("article", "dentist dentist-card");
 
         card.dataset.groups = [...profile.groups].join(",");
 
@@ -596,6 +628,9 @@ function buildDentists(source) {
         });
 
         card.append(tags);
+
+        const schedule = buildDentistSchedule(profile, language);
+        if (schedule) card.append(schedule);
 
         const credentials = el("details", "credentials");
         const summary = el("summary");
@@ -628,7 +663,103 @@ function buildDentists(source) {
         $("dentists").append(card);
     });
 
+    if ([...$("dentists").children]
+        .some(card => card.querySelector(".dentist-schedule"))) {
+        $("specialty").closest(".filter-box")
+            .before(buildDentistNotice(language));
+    }
+
     filterDentists();
+}
+
+function localizedScheduleText(value, language) {
+    if (typeof value === "string") return value.trim();
+    if (!value || typeof value !== "object") return "";
+
+    const localized = value[language] ||
+        value[language === "th" ? "en" : "th"];
+
+    return typeof localized === "string" ? localized.trim() : "";
+}
+
+function buildDentistSchedule(profile, language) {
+    const key = `${profile.thai}|${profile.english}`;
+    const sourceEntries = dentistSchedules.get(key);
+    if (!Array.isArray(sourceEntries)) return null;
+
+    const entries = sourceEntries.map(entry => {
+        if (!entry || typeof entry !== "object") return null;
+
+        const days = localizedScheduleText(entry.days, language);
+        const time = localizedScheduleText(entry.time, language);
+        if (!days || !time) return null;
+
+        return {
+            days,
+            time,
+            weeks: localizedScheduleText(entry.weeks, language)
+        };
+    }).filter(Boolean);
+
+    if (!entries.length) return null;
+
+    const section = el("section", "dentist-schedule");
+    const header = el("div", "dentist-schedule__header");
+    const title = el(
+        "h3",
+        "dentist-schedule__title",
+        language === "en" ? "Consultation Hours" : "วันและเวลาออกตรวจ"
+    );
+
+    title.lang = language;
+    header.append(
+        inlineIcon("calendar", "dentist-schedule__icon"),
+        title
+    );
+    section.append(header);
+
+    const list = el("ul", "dentist-schedule__list");
+    entries.forEach(entry => {
+        const item = el("li", "dentist-schedule__entry");
+        const row = el("div", "dentist-schedule__row");
+        const days = el("span", "dentist-schedule__days", entry.days);
+        const time = el("span", "dentist-schedule__time", entry.time);
+
+        days.lang = language;
+        time.lang = language;
+        row.append(days, time);
+        item.append(row);
+
+        if (entry.weeks) {
+            const weeks = el(
+                "p",
+                "dentist-schedule__weeks",
+                entry.weeks
+            );
+            weeks.lang = language;
+            item.append(weeks);
+        }
+
+        list.append(item);
+    });
+
+    section.append(list);
+    return section;
+}
+
+function buildDentistNotice(language) {
+    const notice = el("aside", "dentist-notice");
+    const message = el(
+        "p",
+        "",
+        language === "en"
+            ? "Consultation hours are subject to change. Please contact the clinic to schedule an appointment in advance."
+            : "วันและเวลาออกตรวจอาจมีการเปลี่ยนแปลง กรุณาติดต่อคลินิกเพื่อนัดหมายล่วงหน้า"
+    );
+
+    message.lang = language;
+    notice.append(inlineIcon("info", "dentist-notice__icon"), message);
+    return notice;
 }
 
 function filterDentists() {

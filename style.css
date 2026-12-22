@@ -685,6 +685,10 @@ details[open]>summary::after {
     min-width: 0;
 }
 
+.dentist-card {
+    container-type: inline-size;
+}
+
 .dentist h3 {
     font-size: 18px;
     margin-bottom: 3px;
@@ -703,6 +707,131 @@ details[open]>summary::after {
     border-radius: 5px;
     padding: 5px 10px;
     font-size: 13px;
+}
+
+.dentist-schedule {
+    width: 100%;
+    box-sizing: border-box;
+    margin-top: 16px;
+    margin-bottom: 20px;
+    padding-top: 16px;
+    border-top: 1px solid #d5e6e5;
+    background: transparent;
+    font-family: inherit;
+}
+
+.dentist-schedule__header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.dentist-schedule__icon {
+    display: block;
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    color: #008083;
+    stroke-width: 1.75;
+}
+
+.dentist .dentist-schedule__title {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.5;
+    color: #004f53;
+}
+
+.dentist-schedule__list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0;
+    padding: 0 0 0 28px;
+    list-style: none;
+}
+
+.dentist-schedule__entry {
+    min-width: 0;
+    margin: 0;
+}
+
+.dentist-schedule__row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: baseline;
+    column-gap: 12px;
+    row-gap: 2px;
+    font-size: 0.9375rem;
+    font-weight: 400;
+    line-height: 1.6;
+    color: #385454;
+}
+
+.dentist-schedule__days {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    text-align: left;
+}
+
+.dentist-schedule__time {
+    white-space: nowrap;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+.dentist-schedule__weeks {
+    margin: 2px 0 0;
+    font-size: 0.875rem;
+    font-weight: 400;
+    line-height: 1.5;
+    color: #526d6d;
+}
+
+.dentist-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 12px 16px;
+    margin-bottom: 20px;
+    border: 0;
+    border-radius: 8px;
+    background: #f0f8f7;
+    color: #385454;
+}
+
+.dentist-notice__icon {
+    display: block;
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    margin-top: 2px;
+    color: #008083;
+    stroke-width: 1.75;
+}
+
+.dentist-notice p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #385454;
+}
+
+@container (max-width: 300px) {
+    .dentist-schedule__list {
+        padding-left: 24px;
+    }
+
+    .dentist-schedule__row {
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: 2px;
+    }
+
+    .dentist-schedule__time {
+        text-align: left;
+    }
 }
 
 .credentials>summary {
