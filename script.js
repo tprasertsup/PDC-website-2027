@@ -91,6 +91,14 @@ const specialtyLabels = [
  * @type {Map<string, Array<{days: {th: string, en: string}, time: {th: string, en: string}, weeks?: {th: string, en: string}}>>}
  */
 const dentistSchedules = new Map([
+    ["ทพ.ธีระพงษ์ ประเสริฐทรัพย์|Teerapong Prasertsup", [{
+        days: { th: "จันทร์, อังคาร, พุธ, เสาร์", en: "Monday, Tuesday, Wednesday, Saturday" },
+        time: { th: "10.00 – 18.30 น.", en: "10:00 – 18:30" },
+        weeks: {
+            th: "สัปดาห์ที่ 1 และ 3 ของเดือน",
+            en: "Weeks 1 and 3 of the month"
+        }
+    }]],
     ["ทพญ.พัณณกัลย์ รังษีวงศ์|Phannakan Rangsriwong", [{
         days: { th: "วันศุกร์", en: "Friday" },
         time: { th: "10.00 – 18.00 น.", en: "10:00 – 18:00" }
